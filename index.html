@@ -1,840 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alex Salamati · Computer Engineer</title>
-<meta name="description" content="Alex Salamati, Computer Engineering senior at Loyola Marymount University (May 2027). RTL design and AI hardware (systolic-array accelerator capstone), CubeSat flight firmware, and robotics. Seeking 2027 new-grad full-time roles." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://titaniumthunder.github.io/" />
-<meta property="og:title" content="Alex Salamati · Computer Engineer" />
-<meta property="og:description" content="RTL &amp; AI hardware, robotics, and embedded systems. Building a quantized systolic-array AI accelerator; shipped CubeSat flight firmware verified over RF. Seeking 2027 new-grad roles." />
-<meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Salamati · RTL & AI Hardware</title>
+<meta name="claude:search" content="Personal portfolio of a computer engineering student focused on RTL design and verification for AI accelerators. Opens with a live animation of an 8 by 8 weight-stationary systolic array, then project case studies with block diagrams and measured results for an FPGA accelerator, a quantized ML model and an LLM serving study. Datasheet-style engineering portfolio site.">
+<meta name="description" content="Alex Salamati: Computer Engineering, LMU '27. RTL design and verification for AI accelerators, ML systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0e16;
-    --bg-2:#0f1521;
-    --panel:#121a28;
-    --panel-2:#16202f;
-    --line:#1f2c3f;
-    --txt:#e6edf6;
-    --muted:#9fb0c4;
-    --faint:#6b7d93;
-    --accent:#4cc2ff;
-    --accent-2:#7c5cff;
-    --accent-3:#22e0a8;
-    --warn:#ffb454;
-    --radius:16px;
-    --maxw:1080px;
-    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:84px}
-  body{
-    font-family:var(--sans);
-    background:var(--bg);
-    color:var(--txt);
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  ::selection{background:rgba(76,194,255,.28)}
-
-  /* ---------- Background motif ---------- */
-  .bg-grid{
-    position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(1100px 600px at 78% -8%, rgba(124,92,255,.16), transparent 60%),
-      radial-gradient(900px 600px at 8% 12%, rgba(76,194,255,.12), transparent 55%),
-      linear-gradient(180deg,var(--bg),var(--bg-2));
-  }
-  .bg-grid::after{
-    content:"";position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(120,160,210,.05) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(120,160,210,.05) 1px,transparent 1px);
-    background-size:48px 48px;
-    mask:radial-gradient(circle at 50% 0%,#000,transparent 80%);
-  }
-
-  /* ---------- Nav ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    backdrop-filter:blur(12px);
-    background:rgba(10,14,22,.62);
-    border-bottom:1px solid transparent;
-    transition:border-color .3s,background .3s;
-  }
-  header.scrolled{border-bottom:1px solid var(--line);background:rgba(10,14,22,.85)}
-  nav{
-    max-width:var(--maxw);margin:0 auto;padding:14px 24px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .logo{
-    font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.5px;
-    display:flex;align-items:center;gap:10px;
-  }
-  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 12px var(--accent-3)}
-  .nav-links{display:flex;gap:6px;align-items:center}
-  .nav-links a{
-    font-size:14px;color:var(--muted);padding:8px 13px;border-radius:9px;
-    transition:color .2s,background .2s;
-  }
-  .nav-links a:hover{color:var(--txt);background:var(--panel)}
-  .nav-cta{
-    font-size:13px!important;color:var(--bg)!important;
-    background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    font-weight:600;
-  }
-  .nav-cta:hover{filter:brightness(1.08)}
-  .menu-btn{display:none;background:none;border:0;color:var(--txt);cursor:pointer;padding:6px;font-size:18px}
-  @media(max-width:860px){
-    .nav-links{
-      position:fixed;top:60px;right:16px;left:16px;
-      flex-direction:column;align-items:stretch;gap:4px;
-      background:var(--panel);border:1px solid var(--line);border-radius:14px;
-      padding:10px;transform:scale(.96);opacity:0;pointer-events:none;
-      transition:all .2s;transform-origin:top right;
-    }
-    .nav-links.open{opacity:1;transform:scale(1);pointer-events:auto}
-    .menu-btn{display:block}
-  }
-
-  /* ---------- Layout ---------- */
-  section{max-width:var(--maxw);margin:0 auto;padding:92px 24px 0}
-  .eyebrow{
-    font-family:var(--mono);font-size:13px;color:var(--accent);
-    letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;
-    display:flex;align-items:center;gap:10px;
-  }
-  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
-  h2.section-title{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
-  .section-sub{color:var(--muted);max-width:640px;margin-bottom:42px}
-
-  /* ---------- Hero ---------- */
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:60px}
-  .hero-status{
-    display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
-    font-family:var(--mono);font-size:12.5px;color:var(--accent-3);
-    background:rgba(34,224,168,.08);border:1px solid rgba(34,224,168,.28);
-    padding:7px 14px;border-radius:999px;margin-bottom:26px;
-  }
-  .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-3);position:relative}
-  .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--accent-3);opacity:.5;animation:pulse 2s infinite}
-  @keyframes pulse{0%{transform:scale(.8);opacity:.6}70%{transform:scale(2.4);opacity:0}100%{opacity:0}}
-  .hero h1{font-size:clamp(40px,8vw,82px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin-bottom:18px}
-  .hero h1 .grad{
-    background:linear-gradient(110deg,var(--accent),var(--accent-2) 55%,var(--accent-3));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .hero-role{font-family:var(--mono);font-size:clamp(15px,2.4vw,20px);color:var(--muted);margin-bottom:26px}
-  .hero-role .sep{color:var(--accent);margin:0 8px}
-  .hero p.lead{font-size:clamp(16px,2.3vw,18.5px);color:var(--muted);max-width:660px;margin-bottom:30px}
-  /* signal pipeline chip */
-  .pipeline{
-    font-family:var(--mono);font-size:12.5px;color:var(--muted);
-    background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:10px;
-    padding:12px 16px;margin-bottom:32px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.9;
-  }
-  .pipeline b{color:var(--accent);font-weight:500}
-  .pipeline .ok{color:var(--accent-3);font-weight:500}
-  .pipeline .ar{color:var(--faint)}
-  .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
-    padding:13px 24px;border-radius:12px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;
-  }
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#04121b;box-shadow:0 8px 30px rgba(76,194,255,.25)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(76,194,255,.38)}
-  .btn-ghost{background:var(--panel);border:1px solid var(--line);color:var(--txt)}
-  .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .tech-strip{display:flex;flex-wrap:wrap;gap:9px}
-  .tech-strip .chip{
-    font-family:var(--mono);font-size:12.5px;color:var(--muted);
-    border:1px solid var(--line);background:rgba(255,255,255,.015);
-    padding:6px 12px;border-radius:8px;transition:.2s;
-  }
-  .tech-strip .chip:hover{color:var(--accent);border-color:var(--accent)}
-
-  /* ---------- About ---------- */
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
-  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-  .about-text p{color:var(--muted);margin-bottom:18px}
-  .about-text strong{color:var(--txt);font-weight:600}
-  .facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px}
-  .fact{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
-  .fact:last-child{border-bottom:0}
-  .fact .k{color:var(--faint);font-size:13.5px;font-family:var(--mono)}
-  .fact .v{color:var(--txt);font-size:14px;font-weight:500;text-align:right}
-  .fact .v a:hover{color:var(--accent)}
-
-  /* ---------- Featured research card ---------- */
-  .feature{
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;position:relative;overflow:hidden;
-  }
-  .feature::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
-  }
-  .feature .advisor{font-family:var(--mono);font-size:12.5px;color:var(--accent-2);margin-bottom:18px}
-  .feature .proj-top{margin-bottom:6px}
-  .feature h3{font-size:23px;font-weight:700;letter-spacing:-.01em}
-  .feature .date{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-bottom:18px}
-  .feature p{color:var(--muted);font-size:15px;margin-bottom:16px}
-  .feature p strong{color:var(--txt);font-weight:600}
-  .feature ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:20px}
-  .feature li{color:var(--muted);font-size:14.5px;padding-left:22px;position:relative}
-  .feature li::before{content:"▹";position:absolute;left:0;color:var(--accent-3)}
-  .feature li b{color:var(--txt);font-weight:600}
-
-  /* ---------- Projects ---------- */
-  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  @media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
-  .proj{
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
-    display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden;
-  }
-  .proj::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:2px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
-    opacity:0;transition:opacity .3s;
-  }
-  .proj:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.4);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .proj:hover::before{opacity:1}
-  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
-  .proj h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-  .status{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap;font-weight:500}
-  .status.live{color:var(--accent-3);background:rgba(34,224,168,.1);border:1px solid rgba(34,224,168,.3)}
-  .status.wip{color:var(--warn);background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.3)}
-  .status.done{color:var(--faint);background:var(--panel-2);border:1px solid var(--line)}
-  .proj .date{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-bottom:16px}
-  .proj p{color:var(--muted);font-size:14.5px;margin-bottom:16px;flex:0 0 auto}
-  .metrics{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
-  .metric{display:flex;flex-direction:column}
-  .metric .num{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--accent)}
-  .metric .lbl{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
-  .lesson{
-    border-left:2px solid var(--accent-2);background:rgba(124,92,255,.06);
-    border-radius:0 8px 8px 0;padding:11px 15px;margin-bottom:18px;
-  }
-  .lesson b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent-2);margin-bottom:4px}
-  .lesson span{font-size:13.5px;color:var(--muted)}
-  .tags-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-  .tags-row span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-
-  /* ---------- Skills ---------- */
-  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  @media(max-width:760px){.skills-grid{grid-template-columns:1fr}}
-  .skill-card{
-    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px;transition:border-color .25s,transform .25s;
-  }
-  .skill-card:hover{border-color:rgba(76,194,255,.4);transform:translateY(-3px)}
-  .skill-card .ic{
-    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
-    background:rgba(76,194,255,.1);border:1px solid rgba(76,194,255,.2);font-size:20px;
-  }
-  .skill-card h3{font-size:16px;font-weight:600;margin-bottom:14px}
-  .skill-card .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .skill-card .tags span{
-    font-family:var(--mono);font-size:12px;color:var(--muted);
-    background:var(--panel-2);border:1px solid var(--line);padding:5px 10px;border-radius:7px;
-  }
-
-  /* ---------- Timeline ---------- */
-  .timeline{position:relative;padding-left:30px}
-  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .tl-item{position:relative;padding-bottom:34px}
-  .tl-item:last-child{padding-bottom:0}
-  .tl-item::before{
-    content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(76,194,255,.1);
-  }
-  .tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px}
-  .tl-head h3{font-size:17px;font-weight:600}
-  .tl-head .when{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-  .tl-org{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .tl-item ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-  .tl-item li{color:var(--muted);font-size:14px;padding-left:20px;position:relative}
-  .tl-item li::before{content:"▹";position:absolute;left:0;color:var(--accent-3)}
-
-  /* ---------- Education / coursework ---------- */
-  .edu-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .edu-card .deg{font-size:19px;font-weight:700;margin-bottom:4px}
-  .edu-card .uni{color:var(--accent);font-family:var(--mono);font-size:14px;margin-bottom:4px}
-  .edu-card .meta{color:var(--faint);font-size:13.5px;margin-bottom:22px}
-  .course-label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);margin-bottom:14px}
-  .courses{display:flex;flex-wrap:wrap;gap:8px}
-  .courses span{font-size:13px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
-
-  /* ---------- Leadership ---------- */
-  .lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:820px){.lead-grid{grid-template-columns:1fr}}
-  .lead-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s}
-  .lead-card:hover{border-color:rgba(34,224,168,.35);transform:translateY(-3px)}
-  .lead-card .role{font-family:var(--mono);font-size:12px;color:var(--accent-3);margin-bottom:8px}
-  .lead-card h3{font-size:16.5px;font-weight:600;margin-bottom:10px;line-height:1.3}
-  .lead-card p{color:var(--muted);font-size:14px}
-
-  /* ---------- Contact ---------- */
-  .contact{text-align:center;padding-bottom:0}
-  .contact .eyebrow{justify-content:center}
-  .contact .eyebrow::before{display:none}
-  .contact h2{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
-  .contact p{color:var(--muted);max-width:560px;margin:0 auto 32px}
-  .contact p strong{color:var(--txt);font-weight:600}
-  .contact-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-
-  /* ---------- Footer ---------- */
-  footer{max-width:var(--maxw);margin:0 auto;padding:70px 24px 40px;text-align:center;color:var(--faint);font-size:13px}
-  footer .mono{font-family:var(--mono)}
-
-  /* ---------- Reveal animation ---------- */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pulse::after{animation:none}}
-  /* ---------- Hero pipelines (added Sep 2026) ---------- */
-  .pipes{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:32px}
-  .pipes .pipeline{margin-bottom:0}
-  .pipeline .now{color:var(--warn);font-weight:500}
-
-  /* ---------- Capstone ---------- */
-  .cap-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start;margin-bottom:22px}
-  @media(max-width:860px){.cap-grid{grid-template-columns:1fr}}
-  .rq{
-    border-left:2px solid var(--accent);background:rgba(76,194,255,.06);
-    border-radius:0 8px 8px 0;padding:11px 15px;
-  }
-  .feature p.rq{color:var(--txt);font-size:14.5px}
-  .rq b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-weight:500}
-  .diagram{margin:0;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .diagram svg{display:block;width:100%;height:auto}
-  .diagram figcaption{font-size:12.5px;color:var(--faint);margin-top:10px;line-height:1.5}
-  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:18px}
-  @media(max-width:860px){.flow{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:520px){.flow{grid-template-columns:repeat(2,1fr)}}
-  .flow .st{font-size:12.5px;color:var(--faint);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;line-height:1.35}
-  .flow .st span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
-  .flow .st.done{color:var(--muted);border-color:rgba(34,224,168,.35)}
-  .flow .st.done span{color:var(--accent-3)}
-  .flow .st.now{color:var(--txt);border-color:rgba(255,180,84,.6);background:rgba(255,180,84,.08)}
-  .flow .st.now span{color:var(--warn)}
-  .chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:18px}
-  .chiprow b{font-family:var(--mono);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);font-weight:500;margin-right:4px}
-  .chiprow span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-  .chiprow.learning{margin-top:18px;margin-bottom:0;background:var(--panel);border:1px dashed rgba(124,92,255,.45);border-radius:var(--radius);padding:16px 20px}
-  .chiprow.learning b{color:var(--accent-2)}
-
-  /* ---------- Phone gutters ---------- */
-  @media(max-width:600px){
-    section{padding-left:16px;padding-right:16px}
-    .feature{padding:24px 18px}
-    .diagram{padding:10px}
-    .feature .proj-top{flex-direction:column;align-items:flex-start;gap:8px}
-    .feature h3{font-size:20px}
-  }
+/* VOICE: a confident engineer's datasheet; precise, measured, no hype
+   IDEA: the page behaves like a chip datasheet: block diagrams, timing figures, measured results
+   PICTURE: a live 8x8 weight-stationary systolic array computing a matmul, cycle by cycle
+   COLOUR and TYPE: white silicon-wafer ground, ink navy, signal blue (activations) + magenta (partial sums); IBM Plex Sans + Plex Mono for figures
+   LAYOUT: title band, full-width array band, then one case study per project with its own figure */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0e15);--bg2:light-dark(#f3f5f9,#121722);--ink:light-dark(#0e1a2b,#e7ebf2);--mute:light-dark(#566176,#9aa4b5);
+--line:light-dark(#dde2ea,#252d3c);--a:light-dark(#1f5bff,#5b8cff);--p:light-dark(#d81b78,#ff4fa3);--pe:light-dark(#eef2fb,#182033);--ok:light-dark(#0b7a55,#3fd19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--a)}
+.mono,.n{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:.6em 0;max-width:68ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch}
+.sub{color:var(--mute);font-size:15px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-weight:700;margin-right:auto}.links{display:contents}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--a)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--a)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{font-size:15px;color:var(--mute);margin-bottom:14px}
+.kicker i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats .n{font-size:clamp(19px,1.9vw,26px);font-weight:600;white-space:nowrap}
+.stats small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+/* systolic array */
+.sa{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sa svg{display:block;width:100%;height:auto}
+.sa .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.sa button{min-height:40px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.sa .ro{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.key{display:inline-flex;align-items:center;gap:6px}.key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--a);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:6px}
+ul.pts{padding-left:1.1em;margin:.6em 0}ul.pts li{margin:.35em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--pe);color:var(--ink)}
+.fig{position:relative}
+.scroll{overflow-x:auto}
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.lvbar .btn{min-height:40px;padding:0 14px}.lvt{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer}.lvt input{accent-color:var(--a);width:16px;height:16px}
+.lvbox{position:relative;aspect-ratio:3221/2231;overflow:hidden;border-radius:8px;background:#0e1420;touch-action:none;cursor:grab}.lvbox:active{cursor:grabbing}.lvin{position:absolute;inset:0;transform-origin:0 0}.lvin img{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.pe-in{display:grid;gap:12px;margin-top:10px}.pe-in label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}.pe-in input{grid-column:1/-1;width:100%;accent-color:var(--a);height:28px}.pe-in output{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+/* bars */
+.bars{display:grid;gap:14px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bar .lab .n{white-space:nowrap;font-weight:600}
+.track{position:relative;height:14px;background:var(--pe);border-radius:4px;margin-top:6px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--a)}
+.track i.p{background:var(--p)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.big div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.big .n{font-size:24px;font-weight:600;display:block;white-space:nowrap}
+.big small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
+.proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.proj .card{display:flex;flex-direction:column}
+.proj .meta{font-size:13.5px;color:var(--mute);margin-bottom:8px}
+.slot{border:1.5px dashed var(--line);border-radius:10px;padding:18px;color:var(--mute);font-size:14px;text-align:center}
+.tl{display:grid;gap:0}
+.tl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.tl .when{color:var(--mute);font-size:14.5px;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+@media(max-width:900px){.hero,.head,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
+@media(max-width:600px){.tl>div{grid-template-columns:minmax(0,1fr);gap:4px}.sa{padding:10px}.sa .ro{margin-left:0;width:100%}}
+.fan{transform-box:view-box;transform-origin:125px 180px;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fan{animation:none}}
 </style>
 </head>
 <body>
-<div class="bg-grid" aria-hidden="true"></div>
+<nav><div class="wrap"><b>Alex Salamati</b>
+<span class="links"><a href="#mac">MAC Attack</a><a href="#zedboard">ZedBoard</a><a href="#zcu104">ZCU104</a><a href="#tinytapeout">Tiny Tapeout</a><a href="#inference">Inference Lab</a><a href="#research">Research</a><a href="#projects">Projects</a></span>
+<a class="btn pri" href="Alex_Salamati_Resume.pdf" target="_blank" rel="noopener">Resume</a></div></nav>
 
-<header id="hdr">
-  <nav>
-    <a href="#top" class="logo"><span class="dot"></span>alex_salamati</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#capstone">Capstone</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact" class="nav-cta">Get in touch</a>
-    </div>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-status reveal">
-    <span class="pulse"></span> Open to 2027 new-grad full-time roles · Graduating May 2027
+<header class="band"><div class="wrap hero">
+ <div>
+  <div class="kicker"><i></i>Computer Engineering, Loyola Marymount University · graduating May 2027 · open to new-grad roles</div>
+  <h1>I design RTL for AI accelerators, and run them on real hardware.</h1>
+  <p class="lede">I'm the RTL/FPGA lead on MAC Attack, our 3-person senior capstone: an INT4/INT8 systolic multiply-accumulate accelerator in SystemVerilog, running on Xilinx FPGAs, that runs a neural network checking motor bearings for faults. Looking for ASIC/RTL design, design verification, FPGA and ML hardware roles.</p>
+  <div class="row">
+   <a class="btn pri" href="#mac">See MAC Attack</a>
+   <a class="btn" href="Alex_Salamati_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+   <a class="btn" href="https://github.com/Titaniumthunder">GitHub</a>
+   <a class="btn" href="https://www.linkedin.com/in/alexsalamati/">LinkedIn</a>
   </div>
-  <h1 class="reveal"><span class="grad">Alex Salamati</span></h1>
-  <div class="hero-role reveal">RTL &amp; AI Hardware <span class="sep">/</span> Robotics <span class="sep">/</span> Embedded Systems</div>
-  <p class="lead reveal">
-    Computer Engineering senior at Loyola Marymount University. This year I own the RTL and architecture of a
-    <strong style="color:var(--txt)">quantized systolic-array AI accelerator</strong>, our capstone chip going from Verilog
-    to FPGA to a sky130 layout. This summer I wrote <strong style="color:var(--txt)">CubeSat flight firmware</strong>
-    verified over a live 435 MHz RF link. I work one verified change at a time, at a real lab bench.
-  </p>
-  <div class="pipes reveal">
-    <div class="pipeline" aria-label="Capstone design flow, in progress">
-      <span class="now">● NOW BUILDING</span>
-      <span class="ar">·</span> <b>Verilog RTL</b>
-      <span class="ar">→</span> <b>golden-model verify</b>
-      <span class="ar">→</span> <b>FPGA</b>
-      <span class="ar">→</span> <b>OpenLane / sky130 GDSII</b>
-    </div>
-    <div class="pipeline" aria-label="Verified CubeSat RF link">
-      <span class="ok">● RF LINK VERIFIED</span>
-      <span class="ar">·</span> <b>Pi payload</b>
-      <span class="ar">—I²C→</span> <b>dsPIC33 OBC</b>
-      <span class="ar">—AX.25 @ 435 MHz→</span> <b>USRP / GNU Radio</b>
-    </div>
+  <div class="stats">
+   <div><span class="n">250 MHz</span><small>8×8 array, up from 50; 24/24 board tests</small></div>
+   <div><span class="n">7.6×</span><small>faster than the ARM CPU on a 64×64×64 matmul at 250 MHz</small></div>
+   <div><span class="n">3,328</span><small>of 3,328 PE sums bit-exact with the PC</small></div>
+   <div><span class="n">30/30</span><small>board tests for the on-chip MLP engine at 214 MHz</small></div>
   </div>
-  <div class="btn-row reveal">
-    <a href="#capstone" class="btn btn-primary">See what I'm building →</a>
-    <a href="Alex_Salamati_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↓ Resume</a>
-    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+ </div>
+ <figure class="sa" style="margin:0">
+  <svg id="flow" viewBox="0 0 520 500" role="img" aria-label="MAC Attack signal chain: an ADXL1005 vibration sensor on the motor, plus a Hall sensor for RPM, feeds an AD7988-1 16-bit ADC sampling at 96 kSPS; the ARM extracts 13 features; the systolic MAC array runs the INT4 13-32-16-4 network; the output is the motor's health status."></svg>
+  <figcaption class="cap" style="margin:6px 4px 0">The live demo signal chain, end to end.</figcaption>
+ </figure>
+</div></header>
+
+<section class="band alt" id="mac"><div class="wrap">
+ <div class="head"><div><span class="tag">Senior capstone · team of 3 · Sep 2026 to now · I was the RTL/FPGA lead</span><h2>MAC Attack: a systolic accelerator that checks motor bearings for faults</h2></div>
+ <p class="sub">An INT4/INT8 systolic multiply-accumulate accelerator, built in SystemVerilog and run on Xilinx FPGAs, that runs a machine-health neural network. Team: me, James Manikyan and Marco Flores.</p></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>What I led and built</h3>
+   <ul class="pts">
+    <li><b>8×8 systolic MAC array</b> with an AXI interface on a ZedBoard, clock raised step by step from 50 to 250 MHz. <a href="#zedboard">ZedBoard ↓</a></li>
+    <li><b>ARM-to-accelerator interface rework:</b> a 64×64×64 matmul went from 2.6× to 6.6× faster than the ARM CPU at 200 MHz, and 7.6× at 250 MHz (293 µs vs 2,227 µs).</li>
+    <li><b>On-chip MLP engine:</b> one command runs a whole network of up to 4 layers on the FPGA.</li>
+    <li><b>Tiny-TPU V1 on two boards:</b> the INT4 model matches the PC bit for bit. <a href="#zcu104">ZCU104 ↓</a></li>
+    <li><b>Live demo hardware:</b> ADXL1005 vibration sensor, AD7988-1 16-bit ADC capture block at 96 kSPS, Hall sensor for RPM.</li>
+   </ul>
+   <div class="chips"><span>SystemVerilog</span><span>Vivado timing closure</span><span>Zynq / AXI</span><span>Bare-metal C on ARM</span><span>INT4 / INT8 quantization</span><span>Icarus</span><span>cocotb</span><span>Tiny Tapeout</span></div>
   </div>
-  <div class="tech-strip reveal">
-    <span class="chip">Verilog / SystemVerilog</span>
-    <span class="chip">FPGA (Vivado)</span>
-    <span class="chip">Computer Architecture</span>
-    <span class="chip">C / C++</span>
-    <span class="chip">Python</span>
-    <span class="chip">RTOS (Salvo)</span>
-    <span class="chip">AX.25 / RF</span>
-    <span class="chip">OpenCV</span>
+  <div class="card">
+   <h3>The model (James led this part)</h3>
+   <p class="sub" style="margin-top:0">James Manikyan led the machine-health model. My part was making it run bit-exact on our hardware. On held-out bearings:</p>
+   <div class="big">
+    <div><span class="n">99.94%</span><small>accuracy</small></div>
+    <div><span class="n">100%</span><small>precision</small></div>
+    <div><span class="n">99.52%</span><small>recall</small></div>
+    <div><span class="n">0.998</span><small>F1</small></div>
+   </div>
+   <div class="fig" style="margin-top:18px"><svg id="net" viewBox="0 0 520 260" role="img" aria-label="Neural network with layer sizes 13, 32, 16 and 4."></svg></div>
+   <p class="cap">The INT4 13-32-16-4 network that runs on the accelerator: 13 features in, layer by layer, to a health status out.</p>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="eyebrow reveal">01 · About</div>
-  <h2 class="section-title reveal">Working where software meets physics</h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>
-        I'm a <strong>Computer Engineering</strong> senior at Loyola Marymount University (minor in Computer
-        Science), graduating <strong>May 2027</strong>. I like the layer where software meets physics, the place
-        where a missing carriage return can silence a satellite and a semaphore released three lines too early
-        corrupts every message on the bus.
-      </p>
-      <p>
-        This year I own the <strong>RTL and architecture for our senior capstone</strong>: a folded, quantized
-        systolic-array accelerator built around the same multiply-accumulate operation behind GPU tensor cores,
-        carried from Verilog through FPGA bring-up to a sky130 chip layout. Before that, I completed
-        <strong>undergraduate research on LMU's CubeSat program under Dr. Gustavo Vejarano</strong>, writing the
-        satellite-side firmware for an RF jamming-detection mission and verifying it over a real RF link.
-      </p>
-      <p>
-        Alongside those: a MIPS processor on an FPGA, a robot arm learning manipulation from demonstrations,
-        a ball-balancing robot, and a transistor-level op-amp.
-      </p>
-      <p>
-        I work hands-on: oscilloscope, logic analyzer, one verified change at a time. Off the clock I'm
-        <strong>Vice President of the Additive Manufacturing Club</strong> and build with LMU's Robotics and IEEE chapters.
-      </p>
-    </div>
-    <div class="facts reveal">
-      <div class="fact"><span class="k">Location</span><span class="v">Los Angeles, CA</span></div>
-      <div class="fact"><span class="k">University</span><span class="v">Loyola Marymount</span></div>
-      <div class="fact"><span class="k">Degree</span><span class="v">B.S. Computer Eng. · Minor CS</span></div>
-      <div class="fact"><span class="k">Graduating</span><span class="v">May 2027</span></div>
-      <div class="fact"><span class="k">Focus</span><span class="v">RTL · AI Hardware · Robotics</span></div>
-      <div class="fact"><span class="k">Seeking</span><span class="v">2027 new-grad, full-time</span></div>
-      <div class="fact"><span class="k">GitHub</span><span class="v"><a href="https://github.com/Titaniumthunder" target="_blank" rel="noopener">@Titaniumthunder ↗</a></span></div>
-      <div class="fact"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/alexsalamati/" target="_blank" rel="noopener">in/alexsalamati ↗</a></span></div>
-    </div>
+<section class="band" id="zedboard"><div class="wrap">
+ <div class="head"><div><span class="tag">Board 1 · Zynq-7000 ZedBoard</span><h2>8×8 systolic array at 250 MHz, plus an on-chip MLP engine</h2></div>
+ <p class="sub">One DSP48E1 per processing element (64 DSPs), a 2-stage PE and pipelined control paths. Passed 60/60 RTL simulation cases against NumPy, then 24/24 board tests at 250 MHz. Press Step to watch the array compute one cycle at a time.</p></div>
+ <div class="grid2">
+  <figure class="sa" style="margin:0" aria-label="Animated 8 by 8 weight-stationary systolic array">
+   <svg id="sa" viewBox="0 0 520 492" role="img" aria-label="8 by 8 grid of processing elements. Activations enter each row from the left with a one-cycle skew and move right; partial sums move down each column and leave at the bottom as outputs."></svg>
+   <div class="ctl">
+    <button id="play" type="button" aria-pressed="true">Pause</button>
+    <button id="step" type="button">Step</button>
+    <button id="reset" type="button">Reset</button>
+    <span class="key"><i style="background:var(--a)"></i>activation</span>
+    <span class="key"><i style="background:var(--p)"></i>partial sum</span>
+    <span class="ro" id="ro">cycle 0</span>
+   </div>
+  </figure>
+  <div class="card">
+   <h3>Clock, raised step by step</h3>
+   <div class="bars" style="margin-top:14px">
+    <div class="bar"><div class="lab"><span>First version</span><span class="n">50 MHz</span></div><div class="track"><i style="width:20%;background:var(--mute)"></i></div></div>
+    <div class="bar"><div class="lab"><span>MLP engine, 30/30 board tests</span><span class="n">214 MHz</span></div><div class="track"><i style="width:85.6%"></i></div></div>
+    <div class="bar"><div class="lab"><span>8×8 array, 24/24 board tests</span><span class="n">250 MHz</span></div><div class="track"><i style="width:100%"></i></div></div>
+   </div>
+   <h3 style="margin-top:26px">64×64×64 matmul, speedup vs the ARM CPU</h3>
+   <div class="bars" style="margin-top:14px">
+    <div class="bar"><div class="lab"><span>First ARM interface, 200 MHz</span><span class="n">2.6×</span></div><div class="track"><i style="width:34.2%;background:var(--mute)"></i></div></div>
+    <div class="bar"><div class="lab"><span>Posted writes, weights loaded once, 200 MHz</span><span class="n">6.6×</span></div><div class="track"><i class="p" style="width:86.8%;opacity:.55"></i></div></div>
+    <div class="bar"><div class="lab"><span>Same, at 250 MHz (293 µs vs 2,227 µs)</span><span class="n">7.6×</span></div><div class="track"><i class="p" style="width:100%"></i></div></div>
+   </div>
+   <p class="cap">2.6× to 6.6× came from changing how the ARM talks to the accelerator; raising the clock to 250 MHz took it to 7.6×.</p>
   </div>
-</section>
+ </div>
+ <div class="card" style="margin-top:24px">
+  <div class="fig" style="max-width:760px;margin:auto"><svg viewBox="0 0 560 320" role="img" aria-label="Block diagram: the ARM CPU writes over AXI to the accelerator's control registers, which drive the 8 by 8 systolic array; results pass through the MLP engine and loop back as the next layer's input, so one command runs the whole network.">
+    <g font-family="IBM Plex Sans" font-size="13" fill="currentColor">
+     <rect x="10" y="20" width="150" height="62" rx="8" fill="var(--pe)" stroke="var(--line)"/><text x="85" y="46" text-anchor="middle" font-weight="600">ARM CPU</text><text x="85" y="66" text-anchor="middle" fill="var(--mute)">bare-metal C</text>
+     <rect x="10" y="138" width="150" height="62" rx="8" fill="var(--pe)" stroke="var(--line)"/><text x="85" y="164" text-anchor="middle" font-weight="600">Control registers</text><text x="85" y="184" text-anchor="middle" fill="var(--mute)">one command</text>
+     <path d="M85 82v54" stroke="var(--a)" stroke-width="2.5" marker-end="url(#ar)"/><text x="95" y="114" fill="var(--a)" font-weight="600">AXI</text>
+     <path d="M160 169h20v-59h28" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+     <rect x="212" y="20" width="180" height="180" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+     <g id="mini"></g>
+     <text x="302" y="222" text-anchor="middle" font-weight="600">8×8 systolic MAC array</text><text x="302" y="240" text-anchor="middle" fill="var(--mute)">64 PEs · 1 DSP48E1 each · 2-stage PE</text>
+     <rect x="430" y="20" width="120" height="180" rx="10" fill="var(--pe)" stroke="var(--line)"/><text x="490" y="60" text-anchor="middle" font-weight="600">MLP engine</text>
+     <text x="490" y="100" text-anchor="middle">layer by layer</text><text x="490" y="124" text-anchor="middle">on the FPGA</text><text x="490" y="170" text-anchor="middle" fill="var(--mute)">up to 4 layers</text>
+     <path d="M392 110h36" stroke="var(--p)" stroke-width="2.5" marker-end="url(#ar)"/>
+     <path d="M490 200v80h-188v-24" fill="none" stroke="var(--p)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="400" y="300" text-anchor="middle" fill="var(--p)">next layer, no ARM work in between</text>
+    </g>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+  </svg></div>
+ </div>
+</div></section>
 
-<!-- CAPSTONE -->
-<section id="capstone">
-  <div class="eyebrow reveal">02 · Now Building</div>
-  <h2 class="section-title reveal">An AI accelerator, from RTL to chip layout</h2>
-  <p class="section-sub reveal">Senior capstone · LMU Electrical Engineering &amp; Computer Science · Sep 2026 – Apr 2027 · 3-person team.</p>
-
-  <div class="feature reveal">
-    <div class="advisor">// my track: RTL &amp; architecture</div>
-    <div class="proj-top">
-      <h3>Folded, Quantized Systolic MAC Array Accelerator</h3>
-      <span class="status wip">In Progress</span>
-    </div>
-    <div class="date">Sep 2026 – Apr 2027 · Verilog · Python / NumPy · Icarus Verilog · GTKWave · Vivado · OpenLane · SkyWater sky130</div>
-    <div class="cap-grid">
-      <div>
-        <p>
-          A small AI accelerator chip: a <strong>systolic array of multiply-accumulate (MAC) units</strong> running
-          quantized matrix multiplication, the same core operation behind GPU tensor cores. Two choices keep it buildable
-          in two semesters: a <strong>folded</strong> array that reuses a small physical grid across cycles to act like a
-          larger one, and <strong>INT8 / INT4 quantization</strong> instead of floating point.
-        </p>
-        <p class="rq"><b>Research question</b>How do fold factor and operand bit-width trade off against chip area, power, timing, and accuracy?</p>
-        <ul>
-          <li><b>I own the RTL:</b> the processing-element datapath (each PE computes psum += a × w every cycle; activations flow across rows, partial sums flow down columns) and the folding-controller FSM that steps a small physical array through a larger logical one.</li>
-          <li><b>Built to be swept:</b> INT8 baseline plus an INT4 variant, with fold factor and bit-width as RTL parameters, so one codebase produces every design point in the study.</li>
-          <li><b>Full flow, as a team:</b> checked against a Python golden model, brought up on a Xilinx FPGA, then carried through OpenLane RTL-to-GDSII with DRC, LVS, and timing signoff. Teammates: James (verification, FPGA bring-up) and Marco (physical design, signoff).</li>
-        </ul>
-      </div>
-      <figure class="diagram">
-          <svg viewBox="0 0 400 268" role="img" aria-labelledby="sysT sysD" font-family="JetBrains Mono, ui-monospace, monospace">
-            <title id="sysT">Folded systolic MAC array</title>
-            <desc id="sysD">A 2 by 2 array of processing elements, each computing psum plus-equals a times w. Activations enter each row from the left and pass right; partial sums pass down each column. A fold controller FSM reuses the 2 by 2 array in four passes to compute a 4 by 4 logical array.</desc>
-            <defs>
-              <marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4cc2ff"/></marker>
-              <marker id="mP" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22e0a8"/></marker>
-              <marker id="mR" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
-            </defs>
-            <!-- physical 2x2 array -->
-            <text x="48" y="30" font-size="12" fill="#9fb0c4">physical 2×2 PEs</text>
-            <g stroke="#0369a1" stroke-width="1.5" fill="#7dd3fc">
-              <rect x="48" y="48" width="56" height="56" rx="8"/>
-              <rect x="116" y="48" width="56" height="56" rx="8"/>
-              <rect x="48" y="116" width="56" height="56" rx="8"/>
-              <rect x="116" y="116" width="56" height="56" rx="8"/>
-            </g>
-            <g text-anchor="middle" fill="#082f49">
-              <text x="76" y="74" font-size="14" font-weight="700">PE</text><text x="76" y="91" font-size="11" fill="#0c4a6e">+= a·w</text>
-              <text x="144" y="74" font-size="14" font-weight="700">PE</text><text x="144" y="91" font-size="11" fill="#0c4a6e">+= a·w</text>
-              <text x="76" y="142" font-size="14" font-weight="700">PE</text><text x="76" y="159" font-size="11" fill="#0c4a6e">+= a·w</text>
-              <text x="144" y="142" font-size="14" font-weight="700">PE</text><text x="144" y="159" font-size="11" fill="#0c4a6e">+= a·w</text>
-            </g>
-            <!-- activations flow right -->
-            <g stroke="#4cc2ff" stroke-width="2" marker-end="url(#mA)">
-              <line x1="12" y1="76" x2="46" y2="76"/><line x1="104" y1="76" x2="115" y2="76"/>
-              <line x1="12" y1="144" x2="46" y2="144"/><line x1="104" y1="144" x2="115" y2="144"/>
-            </g>
-            <text x="14" y="68" font-size="12" fill="#4cc2ff">a₀</text>
-            <text x="14" y="136" font-size="12" fill="#4cc2ff">a₁</text>
-            <!-- partial sums flow down -->
-            <g stroke="#22e0a8" stroke-width="2" marker-end="url(#mP)">
-              <line x1="76" y1="104" x2="76" y2="115"/><line x1="144" y1="104" x2="144" y2="115"/>
-              <line x1="76" y1="172" x2="76" y2="198"/><line x1="144" y1="172" x2="144" y2="198"/>
-            </g>
-            <text x="110" y="194" font-size="12" text-anchor="middle" fill="#22e0a8">psum</text>
-            <!-- reuse arrow -->
-            <path d="M178 110 C 206 110, 210 84, 236 84" fill="none" stroke="#ffb454" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mR)"/>
-            <text x="194" y="130" font-size="13" font-weight="700" fill="#ffb454">×4</text>
-            <!-- logical 4x4 array -->
-            <text x="240" y="30" font-size="12" fill="#9fb0c4">logical 4×4 array</text>
-            <g fill="none" stroke="#2a3a52" stroke-width="1">
-              <rect x="240" y="48" width="36" height="36"/><rect x="276" y="48" width="36" height="36"/><rect x="312" y="48" width="36" height="36"/><rect x="348" y="48" width="36" height="36"/>
-              <rect x="240" y="84" width="36" height="36"/><rect x="276" y="84" width="36" height="36"/><rect x="312" y="84" width="36" height="36"/><rect x="348" y="84" width="36" height="36"/>
-              <rect x="240" y="120" width="36" height="36"/><rect x="276" y="120" width="36" height="36"/><rect x="312" y="120" width="36" height="36"/><rect x="348" y="120" width="36" height="36"/>
-              <rect x="240" y="156" width="36" height="36"/><rect x="276" y="156" width="36" height="36"/><rect x="312" y="156" width="36" height="36"/><rect x="348" y="156" width="36" height="36"/>
-            </g>
-            <rect x="241" y="49" width="70" height="70" rx="4" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
-            <g fill="none" stroke="#4cc2ff" stroke-width="1.5" stroke-dasharray="4 3">
-              <rect x="313" y="49" width="70" height="70" rx="4"/>
-              <rect x="241" y="121" width="70" height="70" rx="4"/>
-              <rect x="313" y="121" width="70" height="70" rx="4"/>
-            </g>
-            <g text-anchor="middle" font-size="16" font-weight="700">
-              <text x="276" y="90" fill="#082f49">1</text>
-              <text x="348" y="90" fill="#9fb0c4">2</text>
-              <text x="276" y="162" fill="#9fb0c4">3</text>
-              <text x="348" y="162" fill="#9fb0c4">4</text>
-            </g>
-            <text x="240" y="212" font-size="12" fill="#ffb454">fold factor = 4</text>
-            <!-- fold controller drives the reuse -->
-            <line x1="206" y1="224" x2="206" y2="140" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
-            <!-- fold controller -->
-            <rect x="12" y="226" width="376" height="34" rx="8" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.5"/>
-            <text x="200" y="248" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2e1065">fold controller FSM · steps passes 1 to 4</text>
-          </svg>
-        <figcaption>Example at fold factor 4: a 2×2 physical PE array computes a 4×4 logical array in four passes, trading latency for area. The PE datapath and fold controller are my RTL.</figcaption>
-      </figure>
-    </div>
-    <div class="course-label">Progress</div>
-    <!-- To update: move class "now" to the current step and add "done" to finished ones. -->
-    <div class="flow" aria-label="Project progress">
-      <div class="st now"><span>Sep · now</span>Architecture spec</div>
-      <div class="st"><span>Oct – Dec</span>INT8 PE + fold FSM RTL</div>
-      <div class="st"><span>Nov – Jan</span>Verify vs golden model</div>
-      <div class="st"><span>Jan – Feb</span>INT4 variant + FPGA bring-up</div>
-      <div class="st"><span>Feb – Mar</span>Design-space sweep</div>
-      <div class="st"><span>Mar – Apr</span>Signoff + report</div>
-    </div>
-    <div class="chiprow"><b>Will measure</b><span>Area</span><span>Power</span><span>Fmax / timing slack</span><span>Cycles per matmul</span><span>INT4 vs INT8 accuracy loss</span></div>
-    <div class="lesson" style="margin-bottom:0"><b>Deliverable</b><span>A signoff-clean, reproducible sky130 layout and measured data showing where folding stops paying off. Fabrication depends on a shuttle slot that isn't confirmed yet, so the goal is a tape-out-ready design, not claimed silicon.</span></div>
+<section class="band alt" id="zcu104"><div class="wrap">
+ <div class="head"><div><span class="tag">Board 2 · Zynq UltraScale+ ZCU104 · live demo, in bring-up</span><h2>Where it comes alive: a real motor, real sensors, live readings</h2></div>
+ <p class="sub">We're wiring the sensors to the ZCU104: a fan motor with an ADXL1005 vibration sensor and a Hall sensor for RPM, an AD7988-1 16-bit ADC at 96 kSPS, Tiny-TPU V1 on the board, and the health status printed to a terminal on the PC over the serial link I built.</p></div>
+ <div class="card" style="margin-bottom:24px">
+  <div class="scroll"><svg id="demo" viewBox="0 0 1000 360" style="min-width:760px;display:block;width:100%;height:auto" role="img" aria-label="Demo setup: a fan motor with an ADXL1005 vibration sensor and a Hall sensor; the vibration signal goes to an AD7988-1 16-bit ADC at 96 kSPS, then into the ZCU104 board, where a capture block in the FPGA and the ARM compute 13 features and Tiny-TPU V1 runs the model; the result goes over a serial link to a terminal on the PC.">
+   <defs>
+    <path id="w1" d="M175 120 C230 120 240 150 300 150"/>
+    <path id="w2" d="M400 150 H480"/>
+    <path id="w3" d="M150 250 C260 300 380 290 480 270"/>
+    <path id="w4" d="M760 180 C790 180 790 180 815 180"/>
+   </defs>
+   <g font-family="IBM Plex Sans" font-size="13" fill="currentColor">
+    <!-- motor -->
+    <rect x="20" y="300" width="230" height="14" rx="4" fill="var(--line)"/>
+    <circle cx="125" cy="180" r="100" fill="var(--pe)" stroke="currentColor" stroke-width="1.5"/>
+    <g class="fan"><g fill="color-mix(in srgb,var(--ink) 22%,var(--pe))">
+     <ellipse cx="125" cy="128" rx="20" ry="46"/><ellipse cx="125" cy="128" rx="20" ry="46" transform="rotate(72 125 180)"/><ellipse cx="125" cy="128" rx="20" ry="46" transform="rotate(144 125 180)"/><ellipse cx="125" cy="128" rx="20" ry="46" transform="rotate(216 125 180)"/><ellipse cx="125" cy="128" rx="20" ry="46" transform="rotate(288 125 180)"/></g></g>
+    <circle cx="125" cy="180" r="15" fill="currentColor"/>
+    <rect x="160" y="108" width="26" height="24" rx="3" fill="var(--a)"/><text x="196" y="104" fill="var(--a)" font-weight="600">ADXL1005</text>
+    <rect x="132" y="240" width="24" height="18" rx="3" fill="var(--p)"/><text x="125" y="340" text-anchor="middle" font-weight="600">Fan motor</text>
+    <text x="200" y="262" fill="var(--p)" font-weight="600">Hall sensor (RPM)</text>
+    <!-- wires -->
+    <use href="#w1" fill="none" stroke="var(--a)" stroke-width="2"/><use href="#w2" fill="none" stroke="var(--a)" stroke-width="2"/>
+    <use href="#w3" fill="none" stroke="var(--p)" stroke-width="2" stroke-dasharray="6 5"/><use href="#w4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <!-- ADC -->
+    <rect x="300" y="115" width="100" height="70" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+    <text x="350" y="143" text-anchor="middle" font-weight="600">AD7988-1</text><text x="350" y="162" text-anchor="middle" fill="var(--mute)">16-bit ADC</text><text x="350" y="205" text-anchor="middle" fill="var(--a)" font-weight="600">96 kSPS</text>
+    <!-- board -->
+    <rect x="480" y="40" width="280" height="280" rx="12" fill="color-mix(in srgb,var(--ok) 12%,var(--bg))" stroke="currentColor" stroke-width="1.5"/>
+    <text x="620" y="70" text-anchor="middle" font-weight="700" font-size="15">ZCU104</text>
+    <rect x="505" y="90" width="230" height="96" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="520" y="112" fill="var(--mute)">FPGA fabric</text>
+    <rect x="520" y="124" width="90" height="48" rx="6" fill="var(--pe)"/><text x="565" y="146" text-anchor="middle">ADC</text><text x="565" y="162" text-anchor="middle">capture</text>
+    <rect x="630" y="124" width="90" height="48" rx="6" fill="color-mix(in srgb,var(--a) 25%,var(--pe))"/><text x="675" y="146" text-anchor="middle" font-weight="600">Tiny-TPU</text><text x="675" y="162" text-anchor="middle">V1 PE</text>
+    <rect x="505" y="200" width="230" height="96" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="520" y="222" fill="var(--mute)">ARM, bare-metal C</text>
+    <text x="620" y="250" text-anchor="middle">13 features per measurement</text><text x="620" y="272" text-anchor="middle">→ model → health status</text>
+    <path d="M565 172v28M675 200v-28" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="787" y="170" text-anchor="middle" fill="var(--mute)" font-size="12">serial</text>
+    <!-- terminal -->
+    <rect x="815" y="60" width="175" height="240" rx="10" fill="#0e1420" stroke="var(--line)"/>
+    <circle cx="832" cy="76" r="4" fill="#ff5f57"/><circle cx="846" cy="76" r="4" fill="#febc2e"/><circle cx="860" cy="76" r="4" fill="#28c840"/>
+    <g id="term" style="white-space:pre" font-family="IBM Plex Mono" font-size="11" fill="#cfe3ff"></g>
+    <text x="902" y="330" text-anchor="middle" font-weight="600">PC terminal</text>
+    <!-- moving data -->
+    <circle r="4" fill="var(--a)"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+    <circle r="4" fill="var(--a)"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+    <circle r="4" fill="var(--a)"><animateMotion dur="0.6s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+    <circle r="4" fill="var(--p)"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+    <circle r="4" fill="currentColor"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+   </g>
+  </svg></div>
+  <p class="cap">The demo we're bringing up now. The terminal shows the pipeline's stages and measured timings, not a recorded run.</p>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <h3>Bit-exact with the PC</h3>
+   <div class="big">
+    <div><span class="n">64/64</span><small>model rows exact</small></div>
+    <div><span class="n">3,328/3,328</span><small>PE sums exact</small></div>
+   </div>
+   <p>Every partial sum the hardware computes matches the Python golden model for the INT4 13-32-16-4 network. Verified with bit-exact golden models in Python, Icarus and cocotb.</p>
   </div>
-</section>
-
-<!-- RESEARCH -->
-<section id="research">
-  <div class="eyebrow reveal">03 · Research</div>
-  <h2 class="section-title reveal">CubeSat communications subsystem</h2>
-  <p class="section-sub reveal">Summer Undergraduate Research Program (SURP) · LMU Electrical Engineering &amp; Computer Science · Advisor: Dr. Gustavo Vejarano.</p>
-
-  <div class="feature reveal">
-    <div class="advisor">// satellite-side flight firmware</div>
-    <div class="proj-top">
-      <h3>RF Jamming-Detection CubeSat</h3>
-      <span class="status live">Complete · RF link verified</span>
-    </div>
-    <div class="date">May – Jul 2026 · C · Salvo RTOS · dsPIC33 · I²C · AX.25 · GNU Radio · USRP SDR</div>
-    <p>
-      Satellite-side firmware for an RF jamming-detection CubeSat. The mission: a <strong>Raspberry Pi payload</strong>
-      detects jamming attacks, and the satellite downlinks the evidence (attack type, frequency, and GPS location) to
-      a ground station. I owned the full communications pipeline between the Pi payload, the dsPIC33 flight computer, and
-      the EnduroSat UHF transceiver, building on a previous researcher's codebase.
-    </p>
-    <ul>
-      <li><b>Verified end-to-end downlink:</b> three telemetry types (LOG, TEL, IMG), including jamming-detection JSON carrying attack type, frequency, and GPS fix, travel from the Pi over I²C to the OBC and transmit via AX.25 at 435 MHz (9.6 kbaud FSK) to a GNU Radio ground station on a USRP N2920, with CRC-32-validated beacons per the EnduroSat ESTTC protocol.</li>
-      <li><b>Closed the loop over RF:</b> validated the on-demand command path end to end. A ground-station uplink command reaches the flight computer, which polls the Pi payload over I²C and downlinks the jamming report back to the ground station.</li>
-      <li><b>Concurrency design:</b> multiple RTOS tasks (telemetry beacon, payload polling, uplink listener) share one I²C bus with a half-duplex transceiver. My binary-semaphore arbitration eliminated recurring system freezes, with <em>zero recurrence across all subsequent FlatSat runs</em>. Root cause: the semaphore was being released between 16-byte transfer chunks, letting other tasks corrupt messages mid-stream.</li>
-      <li><b>Cross-stack debugging:</b> isolated three independent faults via single-variable testing: a shared-buffer race condition, a missing carriage-return terminator against the ESTTC protocol spec, and a blocking GPS serial read starving the main loop (fixed with a background daemon thread and cached fix).</li>
-      <li><b>Byte-survival study:</b> assigned by Dr. Vejarano, confirmed a 97-byte payload ceiling and proved 0x00 truncation through the I²C C-string interface, establishing mandatory hex-encoding for image data to survive the full Pi → OBC → RF path.</li>
-      <li><b>Handoff documentation:</b> wrote a 20-page technical manual (Rev 1.1) covering the full comms stack, PDU captures, and the semaphore and timing design, so the next researcher starts from a working baseline. Also submitted a SURP research abstract.</li>
-    </ul>
-    <div class="metrics">
-      <div class="metric"><span class="num">435 MHz</span><span class="lbl">UHF up + downlink</span></div>
-      <div class="metric"><span class="num">LOG·TEL·IMG</span><span class="lbl">3 telemetry types</span></div>
-      <div class="metric"><span class="num">0 freezes</span><span class="lbl">after fix</span></div>
-      <div class="metric"><span class="num">97-byte</span><span class="lbl">payload ceiling</span></div>
-      <div class="metric"><span class="num">20 pages</span><span class="lbl">handoff manual</span></div>
-    </div>
-    <div class="lesson">
-      <b>What this taught me</b>
-      <span>The bug is never where the error message points. Empirical, one-change-at-a-time testing on real hardware beats clever theories every time.</span>
-    </div>
-    <div class="tags-row">
-      <span>C</span><span>Salvo RTOS</span><span>dsPIC33</span><span>I²C</span><span>AX.25</span><span>CRC-32</span><span>GNU Radio</span><span>USRP SDR</span><span>EnduroSat ESTTC</span>
-    </div>
+  <div class="card">
+   <h3>Measured on the ZCU104</h3>
+   <div class="big" style="margin-top:8px"><div><span class="n">79 ms</span><small>feature extraction on the ARM, per measurement</small></div></div>
+   <h3 style="margin-top:20px;font-size:17px">Model inference</h3>
+   <div class="bars" style="margin-top:14px">
+    <div class="bar"><div class="lab"><span>Inference, ARM alone</span><span class="n">12.1 µs</span></div><div class="track"><i style="width:13.5%;background:var(--mute)"></i></div></div>
+    <div class="bar"><div class="lab"><span>Inference, ARM + PE</span><span class="n">89.9 µs</span></div><div class="track"><i class="p" style="width:100%"></i></div></div>
+   </div>
+   <p class="cap">Honest result: the PE shows the arithmetic in hardware, but on a model this small it isn't faster. The 8×8 array on the ZedBoard is where the speedup is.</p>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="eyebrow reveal">04 · Projects</div>
-  <h2 class="section-title reveal">Built at the bench, not just in simulation</h2>
-  <p class="section-sub reveal">A selection of hardware-software projects, each taken end-to-end from design through verification. Status badges are honest.</p>
-  <div class="proj-grid">
-    <div class="proj reveal">
-      <div class="proj-top">
-        <h3>MIPS Single-Cycle Processor</h3>
-        <span class="status done">Complete</span>
-      </div>
-      <div class="date">Mar – May 2026</div>
-      <p>A complete 32-bit single-cycle MIPS processor designed from scratch in SystemVerilog: ALU, control unit, register file, instruction memory, and full datapath, synthesized on a Xilinx FPGA. Verification was the real work: directed testbenches across R/I/J-type instructions, RTL simulation, and timing analysis confirming setup/hold constraints.</p>
-      <div class="metrics">
-        <div class="metric"><span class="num">15+</span><span class="lbl">Instructions verified</span></div>
-        <div class="metric"><span class="num">R/I/J</span><span class="lbl">Type coverage</span></div>
-        <div class="metric"><span class="num">FPGA</span><span class="lbl">Synthesized</span></div>
-      </div>
-      <div class="lesson"><b>What this taught me</b><span>My testbenches caught control-signal bugs my eyes missed in the waveforms. Verification isn't a chore after design: it is design.</span></div>
-      <div class="tags-row"><span>SystemVerilog</span><span>FPGA</span><span>Vivado</span><span>RTL Design</span><span>Static Timing</span></div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-top">
-        <h3>SO-ARM101 Robot Arm · Imitation Learning</h3>
-        <span class="status wip">In Progress</span>
-      </div>
-      <div class="date">Apr 2026 – Present</div>
-      <p>A 6-DOF manipulator learning pick-and-place from human demonstrations. I assembled and calibrated the arm (3D-printed structure, serial-bus servos) and got leader-follower teleoperation working through the LeRobot framework: moving the leader by hand drives the follower in real time. Now collecting demos to train an ACT (Action Chunking with Transformers) policy for autonomous manipulation.</p>
-      <div class="metrics">
-        <div class="metric"><span class="num">6-DOF</span><span class="lbl">Manipulator</span></div>
-        <div class="metric"><span class="num">LeRobot</span><span class="lbl">Teleop pipeline</span></div>
-        <div class="metric"><span class="num">ACT</span><span class="lbl">Policy (training)</span></div>
-      </div>
-      <div class="lesson"><b>What this taught me</b><span>Calibration is everything. A policy is only as good as its demonstrations, and demos are only as good as the hardware's repeatability.</span></div>
-      <div class="tags-row"><span>Python</span><span>LeRobot</span><span>ACT</span><span>Imitation Learning</span><span>3D Printing</span></div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-top">
-        <h3>Ball-Balancing Robot</h3>
-        <span class="status wip">In Progress</span>
-      </div>
-      <div class="date">Mar 2026 – Present</div>
-      <p>A closed-loop, 3-DOF servo platform that balances a ball by tilting in real time. An OpenCV vision pipeline estimates ball position and velocity at 30+ FPS and feeds a PID controller driving servo PWM through an Arduino, closing the loop from perception to actuation. Currently tuning PID gains with step-response analysis to minimize overshoot.</p>
-      <div class="metrics">
-        <div class="metric"><span class="num">30+ FPS</span><span class="lbl">Vision loop</span></div>
-        <div class="metric"><span class="num">3-DOF</span><span class="lbl">Servo platform</span></div>
-        <div class="metric"><span class="num">PID</span><span class="lbl">Feedback control</span></div>
-      </div>
-      <div class="lesson"><b>What this taught me</b><span>Control theory on a whiteboard and control theory with a real camera's latency in the loop are two different subjects.</span></div>
-      <div class="tags-row"><span>Python</span><span>OpenCV</span><span>PID</span><span>Arduino</span><span>Servos</span></div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-top">
-        <h3>Two-Stage CMOS Op-Amp</h3>
-        <span class="status done">Complete</span>
-      </div>
-      <div class="date">Feb – Mar 2026</div>
-      <p>A transistor-level two-stage CMOS operational amplifier designed for high open-loop gain and low input offset. Applied Miller compensation to secure a healthy phase margin and verified closed-loop stability through Bode plots and AC/DC sweep simulation in Multisim.</p>
-      <div class="metrics">
-        <div class="metric"><span class="num">&gt;60 dB</span><span class="lbl">Open-loop gain</span></div>
-        <div class="metric"><span class="num">&gt;45°</span><span class="lbl">Phase margin</span></div>
-        <div class="metric"><span class="num">2-stage</span><span class="lbl">Topology</span></div>
-      </div>
-      <div class="lesson"><b>What this taught me</b><span>Stability isn't free: every bit of gain wants to oscillate, and compensation is the negotiation.</span></div>
-      <div class="tags-row"><span>Analog IC</span><span>Multisim</span><span>Miller Compensation</span><span>Bode Plots</span></div>
-    </div>
-
-    <div class="proj reveal">
-      <div class="proj-top">
-        <h3>Real-Time Hand Gesture Tracker</h3>
-        <span class="status done">Complete</span>
-      </div>
-      <div class="date">May – Jul 2025</div>
-      <p>Real-time hand-landmark detection that classifies raised fingers from landmark coordinate geometry at 30+ FPS, with a live overlay on the video feed. Built as a foundation for gesture-driven robot control interfaces.</p>
-      <div class="metrics">
-        <div class="metric"><span class="num">30+ FPS</span><span class="lbl">Live video</span></div>
-        <div class="metric"><span class="num">21</span><span class="lbl">Landmarks tracked</span></div>
-        <div class="metric"><span class="num">Real-time</span><span class="lbl">Overlay</span></div>
-      </div>
-      <div class="tags-row"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Computer Vision</span></div>
-    </div>
-
+<section class="band" id="tinytapeout"><div class="wrap">
+ <div class="head"><div><span class="tag">Tiny Tapeout · SKY130 · the chip we're designing</span><h2>One INT4 MAC processing element, as its own chip</h2></div>
+ <p class="sub">The same tiny_tpu_pe module runs in the FPGA prototype and in the SKY130 design; only the top-level wrapper (pins and handshake) changes. Our 1-tile layout passed Tiny Tapeout precheck: 15/15 official prechecks, 0 DRC and 0 LVS errors. Layout only; not submitted for fabrication.</p></div>
+ <div class="card" style="margin-bottom:24px"><div class="scroll"><svg viewBox="0 0 1000 330" style="min-width:760px;display:block;width:100%;height:auto" role="img" aria-label="Chip block diagram: the RP2040 host on the Tiny Tapeout demo board drives ui_in with a and w and uio_in with the command, STROBE and HI; inside the chip a two-flip-flop synchronizer turns STROBE into one command pulse; the PE multiplies two signed 4-bit values into an 8-bit product and adds it to a signed 16-bit accumulator with a sticky overflow flag; READ latches the result, and uo_out shows its low or high byte, with ACK and OVF on uio_out.">
+  <g font-family="IBM Plex Sans" font-size="13" fill="currentColor">
+   <rect x="10" y="70" width="150" height="190" rx="10" fill="var(--pe)" stroke="var(--line)"/><text x="85" y="150" text-anchor="middle" font-weight="600">RP2040 host</text><text x="85" y="170" text-anchor="middle" fill="var(--mute)">Tiny Tapeout</text><text x="85" y="186" text-anchor="middle" fill="var(--mute)">demo board</text>
+   <rect x="292" y="20" width="518" height="290" rx="12" fill="none" stroke="currentColor" stroke-width="1.8"/>
+   <text x="551" y="44" text-anchor="middle" font-weight="700">Tiny Tapeout wrapper · 1 tile, SKY130</text>
+   <g font-family="IBM Plex Mono" font-size="12">
+    <text x="166" y="92">ui_in[3:0] a</text><text x="166" y="132">ui_in[7:4] w</text><text x="166" y="182">uio_in[1:0] cmd</text><text x="166" y="222">uio_in[2] STROBE</text><text x="166" y="262">uio_in[3] HI</text>
+    <text x="818" y="152">uo_out[7:0]</text><text x="818" y="212">uio_out[4] ACK</text><text x="818" y="252">uio_out[5] OVF</text>
+   </g>
+   <path d="M160 100h190M160 140h190M160 190h300M160 230h145M160 270h480" fill="none" stroke="var(--a)" stroke-width="1.8"/>
+   <rect x="305" y="210" width="105" height="44" rx="6" fill="var(--pe)" stroke="var(--line)"/><text x="357" y="230" text-anchor="middle">2-FF sync</text><text x="357" y="246" text-anchor="middle" fill="var(--mute)" font-size="12">edge detect</text>
+   <path d="M410 230h50v-30" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><text x="470" y="236" font-size="12" fill="var(--mute)">cmd_valid</text>
+   <rect x="320" y="62" width="340" height="128" rx="10" fill="color-mix(in srgb,var(--a) 10%,var(--bg))" stroke="var(--a)"/>
+   <text x="336" y="82" fill="var(--a)" font-weight="600">tiny_tpu_pe</text>
+   <circle cx="370" cy="125" r="20" fill="var(--bg)" stroke="currentColor"/><text x="370" y="130" text-anchor="middle">×</text>
+   <path d="M390 125h48" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><text x="414" y="117" text-anchor="middle" font-size="11" fill="var(--mute)">8-bit</text>
+   <circle cx="460" cy="125" r="20" fill="var(--bg)" stroke="currentColor"/><text x="460" y="130" text-anchor="middle">+</text>
+   <path d="M480 125h28" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+   <rect x="510" y="105" width="70" height="40" rx="6" fill="var(--bg)" stroke="currentColor"/><text x="545" y="122" text-anchor="middle">acc</text><text x="545" y="138" text-anchor="middle" font-size="11" fill="var(--mute)">s16</text>
+   <path d="M545 145v28h-85v-26" fill="none" stroke="var(--p)" stroke-width="1.8" marker-end="url(#ar)"/>
+   <path d="M580 125h18" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+   <rect x="600" y="105" width="50" height="40" rx="6" fill="var(--bg)" stroke="currentColor"/><text x="625" y="130" text-anchor="middle" font-size="12">result</text>
+   <text x="590" y="182" font-size="12" fill="var(--p)">sticky ovf</text>
+   <path d="M650 125h20v25h18" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+   <rect x="690" y="128" width="70" height="44" rx="6" fill="var(--pe)" stroke="var(--line)"/><text x="725" y="148" text-anchor="middle" font-size="12">byte mux</text><text x="725" y="163" text-anchor="middle" font-size="11" fill="var(--mute)">HI select</text>
+   <path d="M640 270h85v-96" fill="none" stroke="var(--a)" stroke-width="1.5" marker-end="url(#ar)"/>
+   <path d="M760 150h50" stroke="var(--p)" stroke-width="1.8" marker-end="url(#ar)"/><path d="M700 210h110M700 250h110" stroke="var(--p)" stroke-width="1.8"/>
+   <text x="690" y="214" text-anchor="end" font-size="12" fill="var(--mute)">ack</text><text x="690" y="254" text-anchor="end" font-size="12" fill="var(--mute)">ovf</text>
+  </g></svg></div>
+  <p class="cap">Drawn from our RTL. The host sends one command at a time with a 4-phase STROBE/ACK handshake, so it works at any host speed.</p></div>
+ <figure class="card" id="lv" style="margin:0 0 24px;padding:14px">
+  <div class="lvbar"><span class="sub" style="margin-right:4px">Layers</span><label class="lvt"><input type="checkbox" data-l="li1" checked>Wiring inside each cell <small class="sub">li1</small></label><label class="lvt"><input type="checkbox" data-l="met1" checked>Power rails, short links <small class="sub">met1</small></label><label class="lvt"><input type="checkbox" data-l="met2" checked>Vertical signal wires <small class="sub">met2</small></label><label class="lvt"><input type="checkbox" data-l="met3" checked>Horizontal signal wires <small class="sub">met3</small></label><label class="lvt"><input type="checkbox" data-l="met4" checked>Power straps, I/O pins <small class="sub">met4</small></label>
+   <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="btn" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="btn" data-z="1" aria-label="Zoom in">+</button><button type="button" class="btn" data-z="0">Reset</button><a class="btn pri" href="https://gds-viewer.tinytapeout.com/?pdk=sky130A&amp;model=https%3A%2F%2Fraw.githubusercontent.com%2FTitaniumthunder%2FMAC-Attack%2Fmain%2Fdocs%2Ftinytapeout-review%2Fversion1%2Ftt_um_mac_attack_v1.oas" target="_blank" rel="noopener">3D viewer ↗</a></span></div>
+  <div class="lvbox" role="img" aria-label="Zoomable chip layout of tt_um_mac_attack_v1, one INT4 processing element on one Tiny Tapeout tile: rows of standard cells, metal routing in the upper half, vertical power straps."><div class="lvin"><img src="tt_base.webp" alt="" loading="lazy" draggable="false"><img src="tt_li1.webp" alt="" data-l="li1" loading="lazy" draggable="false"><img src="tt_met1.webp" alt="" data-l="met1" loading="lazy" draggable="false"><img src="tt_met2.webp" alt="" data-l="met2" loading="lazy" draggable="false"><img src="tt_met3.webp" alt="" data-l="met3" loading="lazy" draggable="false"><img src="tt_met4.webp" alt="" data-l="met4" loading="lazy" draggable="false"></div></div>
+  <figcaption class="cap" style="margin:10px 4px 2px">Version 1, tt_um_mac_attack_v1, rendered from our layout file: one INT4 PE in a single 161 × 111.52 µm tile, about 620 logic cells and 54 flip-flops. Scroll or pinch to zoom, drag to pan, and switch the wiring layers on and off. Turn them all off to see the transistors themselves: green is the silicon (diff), red is the gates (poly).</figcaption></figure>
+ <div class="grid2">
+  <div class="card" id="try">
+   <h3>Try the PE</h3>
+   <p class="sub" style="margin-top:0">This runs the same arithmetic as the RTL: signed 4-bit a × w, a signed 16-bit accumulator, and a sticky overflow flag.</p>
+   <div class="pe-in">
+    <label>a (activation) <output id="av">3</output><input id="a" type="range" min="-8" max="7" value="3"></label>
+    <label>w (weight) <output id="wv">-5</output><input id="w" type="range" min="-8" max="7" value="-5"></label>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="btn" data-c="1" type="button">CLEAR</button><button class="btn pri" data-c="2" type="button">MAC</button><button class="btn" data-c="3" type="button">READ</button><button class="btn" id="mac50" type="button">MAC ×50</button></div>
+   <div class="big" id="regs"></div>
+   <pre id="plog" class="mono" style="font-size:13px;background:var(--bg2);border-radius:8px;padding:10px 12px;margin:14px 0 0;height:110px;overflow:auto"></pre>
   </div>
-</section>
+  <div class="card"><h3>Precheck results</h3><div class="big" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="n">1 tile</span><small>SKY130 layout</small></div><div><span class="n">15/15</span><small>official Tiny Tapeout prechecks</small></div><div><span class="n">0</span><small>DRC errors</small></div><div><span class="n">0</span><small>LVS errors</small></div></div>
+   <h3 style="margin-top:24px;font-size:17px">Commands</h3>
+   <ul class="pts mono" style="font-size:14px"><li>CLEAR: acc ← 0, ovf ← 0</li><li>MAC: acc ← acc + a × w</li><li>READ: result ← acc</li><li>NOP: nothing</li></ul></div>
+ </div>
+</div></section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="eyebrow reveal">05 · Skills</div>
-  <h2 class="section-title reveal">Technical toolkit</h2>
-  <p class="section-sub reveal">A spread across firmware, silicon, and the lab bench: the layers I move between to take an idea from schematic to working system.</p>
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="ic">💻</div>
-      <h3>Languages</h3>
-      <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>C</span><span>C++</span><span>Python</span><span>MATLAB</span><span>Bash</span><span>MIPS Assembly</span></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="ic">🛰️</div>
-      <h3>Embedded &amp; Protocols</h3>
-      <div class="tags"><span>RTOS (Salvo)</span><span>dsPIC33</span><span>Raspberry Pi</span><span>Arduino</span><span>I²C</span><span>SPI</span><span>UART</span><span>PWM</span><span>AX.25</span><span>CRC</span><span>NMEA / GPS</span><span>Bare-metal firmware</span></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="ic">🛠️</div>
-      <h3>Tools &amp; Hardware</h3>
-      <div class="tags"><span>MPLAB X</span><span>ICD3</span><span>Vivado</span><span>Multisim</span><span>Git / Linux</span><span>GNU Radio</span><span>USRP SDR</span><span>Oscilloscopes</span><span>Logic analyzers</span><span>CAD / 3D Printing</span></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="ic">🧠</div>
-      <h3>Concepts</h3>
-      <div class="tags"><span>RTL Design</span><span>Finite State Machines</span><span>Static Timing Analysis</span><span>Computer Architecture</span><span>Real-time systems</span><span>Semaphores &amp; scheduling</span><span>PID Control</span><span>Computer Vision</span><span>Imitation Learning</span><span>RF Communications</span></div>
-    </div>
-  </div>
-  <div class="chiprow learning reveal"><b>Learning this year</b><span>Systolic arrays</span><span>INT8 / INT4 quantization</span><span>OpenLane RTL-to-GDSII</span><span>SkyWater sky130 PDK</span><span>Xilinx Zynq SoC · AXI · HLS</span><span>Machine learning</span></div>
-</section>
+<section class="band alt" id="inference"><div class="wrap">
+ <div class="head"><div><span class="tag">ML systems · Sep to Oct 2026</span><h2>Inference Lab: where LLM serving time goes</h2></div>
+ <p class="sub">Benchmarked Qwen2.5 3B and 7B on vLLM on an RTX 5080, then built a mini inference engine in PyTorch (paged KV cache, continuous batching, preemption) that matches Hugging Face greedy output.</p></div>
+ <div class="grid2">
+  <div class="card"><h3>Measured speedups (log scale)</h3>
+   <div class="bars" id="speed" style="margin-top:16px"></div>
+   <p class="cap">Bars span the measured range across models and loads. FP8 cost: +0.91% perplexity.</p></div>
+  <div class="card"><h3>What I learned building the engine</h3>
+   <ul class="pts">
+    <li>A <b>paged KV cache</b> lets sequences grow without reserving worst-case memory, which is what makes continuous batching possible.</li>
+    <li><b>Continuous batching</b> admits new requests every step instead of waiting for a batch to finish: median time to first token fell 37× versus static batching.</li>
+    <li><b>Preemption</b> frees KV pages when memory runs out, then resumes the request later.</li>
+    <li>Correctness first: the engine's greedy output matches Hugging Face before any speed number counts.</li>
+   </ul>
+   <div class="chips"><span>vLLM</span><span>PyTorch</span><span>CUDA graphs</span><span>FP8</span><span>Prefix caching</span></div></div>
+ </div>
+</div></section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="eyebrow reveal">06 · Experience &amp; Leadership</div>
-  <h2 class="section-title reveal">Where I've worked</h2>
-  <div class="timeline">
-    <div class="tl-item reveal">
-      <div class="tl-head">
-        <h3>Undergraduate Researcher · LMU CubeSat Program</h3>
-        <span class="when">May – Jul 2026</span>
-      </div>
-      <div class="tl-org">LMU EECS · Summer Undergraduate Research Program · Advisor: Dr. Gustavo Vejarano</div>
-      <ul>
-        <li>Wrote and debugged satellite-side flight firmware (C, Salvo RTOS, dsPIC33) for an RF jamming-detection mission, owning the communications pipeline between the Pi payload, flight computer, and UHF transceiver.</li>
-        <li>Verified an end-to-end AX.25 downlink (435 MHz, 9.6 kbaud FSK) to a GNU Radio ground station running on a USRP SDR, and validated the uplink command path that triggers a payload poll and downlink over RF.</li>
-        <li>Designed binary-semaphore arbitration for a shared I²C bus across concurrent RTOS tasks, eliminating recurring system freezes.</li>
-        <li>Isolated three independent firmware faults through single-variable testing on real flight hardware. See Research above.</li>
-        <li>Authored a 20-page technical manual (Rev 1.1) to hand the communications stack off to the next researcher.</li>
-      </ul>
-    </div>
-    <div class="tl-item reveal">
-      <div class="tl-head">
-        <h3>IT Support Technician</h3>
-        <span class="when">Jun 2024 – Present</span>
-      </div>
-      <div class="tl-org">LMU ITS Classroom Support · Work Study</div>
-      <ul>
-        <li>Maintain and troubleshoot AV, OS, and hardware across 20+ smart classrooms, diagnosing and resolving failures in under 5 minutes during live lectures.</li>
-        <li>Debug cross-platform issues on Windows and macOS; support faculty with projectors, microphones, lecture capture, and network connectivity.</li>
-        <li>Document recurring hardware failures and escalate firmware-level issues to vendors, reducing repeat incidents through a better issue-tracking workflow.</li>
-      </ul>
-    </div>
-    <div class="tl-item reveal">
-      <div class="tl-head">
-        <h3>Vice President · Additive Manufacturing Club</h3>
-        <span class="when">2024 – Present</span>
-      </div>
-      <div class="tl-org">Loyola Marymount University</div>
-      <ul>
-        <li>Lead end-to-end 3D printing projects: CAD design reviews, slicing parameter optimization, and printer calibration for FDM and resin systems.</li>
-        <li>Train new members on design-for-manufacturing principles, CAD validation workflows, and material selection.</li>
-        <li>Grew active membership by onboarding 10+ new students.</li>
-      </ul>
-    </div>
-    <div class="tl-item reveal">
-      <div class="tl-head">
-        <h3>Member · ROBO Robotics Club &amp; IEEE Student Chapter</h3>
-        <span class="when">2023 – Present</span>
-      </div>
-      <div class="tl-org">Loyola Marymount University</div>
-      <ul>
-        <li>Collaborate on cross-disciplinary robotics builds integrating sensors, motors, embedded control systems, and mechanical design.</li>
-        <li>Contributed to an autonomous navigation project exploring obstacle avoidance with ultrasonic sensors and microcontroller-based decision logic.</li>
-        <li>Through IEEE, attend technical workshops on embedded systems, PCB design, and signal processing, and network with industry professionals.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section class="band" id="research"><div class="wrap">
+ <div class="head"><div><span class="tag">Undergraduate research · May to Jul 2026 · Advisor: Dr. Gustavo Vejarano</span><h2>CubeSat flight firmware: finding the freeze</h2></div>
+ <p class="sub">Owned the communications pipeline in C on Salvo RTOS and verified end-to-end downlink of three telemetry types via AX.25 at 435 MHz, 9.6 kbaud FSK.</p></div>
+ <div class="card"><div class="fig"><svg viewBox="0 0 900 120" role="img" aria-label="Pipeline: Raspberry Pi payload, over I2C, to dsPIC33 onboard computer, to EnduroSat UHF transceiver, over AX.25 at 435 MHz, to a USRP N2920 running GNU Radio.">
+  <g font-family="IBM Plex Sans" font-size="14" fill="currentColor" text-anchor="middle">
+   <g id="pipe"></g>
+  </g></svg></div>
+  <div class="grid2" style="margin-top:12px">
+   <p><b>The bug:</b> a binary semaphore was released between 16-byte I²C transfer chunks, so concurrent RTOS tasks could cut in and corrupt messages mid-transfer, freezing the system. I reworked arbitration to hold the bus for the whole message; no freeze recurred in any later FlatSat run.</p>
+   <p><b>Also found</b> with single-variable testing on flight hardware: a shared-buffer race condition, a missing protocol terminator, and a blocking GPS read starving the main loop.</p>
+  </div></div>
+</div></section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <div class="eyebrow reveal">07 · Education</div>
-  <h2 class="section-title reveal">Academics &amp; coursework</h2>
-  <div class="edu-card reveal">
-    <div class="deg">B.S. Computer Engineering · Minor in Computer Science</div>
-    <div class="uni">Loyola Marymount University · Los Angeles, CA</div>
-    <div class="meta">Expected May 2027</div>
-    <div class="course-label">Relevant Coursework</div>
-    <div class="courses">
-      <span>Data Structures &amp; Algorithms</span>
-      <span>Computer Architecture (SystemVerilog)</span>
-      <span>Microprocessors &amp; Microcontrollers</span>
-      <span>Circuits I &amp; II</span>
-      <span>Electronics</span>
-      <span>Digital Systems</span>
-      <span>Digital &amp; Electronic Design I &amp; II</span>
-      <span>Differential Equations &amp; Linear Algebra</span>
-      <span>Probability &amp; Statistics</span>
-      <span>Junior Lab I &amp; II</span>
-    </div>
-    <div class="course-label" style="margin-top:22px">Fall 2026 · In Progress</div>
-    <div class="courses">
-      <span>Embedded Systems (Xilinx Zynq SoC · AXI · HLS)</span>
-      <span>Machine Learning (graduate course)</span>
-      <span>Senior Lab: two-semester AI accelerator capstone</span>
-      <span>Senior Seminar</span>
-    </div>
-  </div>
-</section>
+<section class="band alt" id="projects"><div class="wrap">
+ <div class="head"><div><span class="tag">Robotics, RL and more hardware</span><h2>Other things I've built</h2></div><p class="sub">Smaller projects, each taken from design to a working result.</p></div>
+ <div class="proj" id="proj"></div>
+</div></section>
 
-<!-- CONTACT -->
-<section id="contact" class="contact">
-  <div class="eyebrow reveal">08 · Contact</div>
-  <div class="contact-row reveal" style="margin-top:8px">
-    <a href="mailto:Alexsal621836@gmail.com" class="btn btn-primary">✉ Email me</a>
-    <a href="https://www.linkedin.com/in/alexsalamati/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-    <a href="https://github.com/Titaniumthunder" target="_blank" rel="noopener" class="btn btn-ghost">⌨ GitHub</a>
-    <a href="Alex_Salamati_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↓ Resume</a>
-    <a href="tel:3104693268" class="btn btn-ghost">☎ 310-469-3268</a>
-  </div>
-</section>
+<section class="band" id="about"><div class="wrap grid2">
+ <div><h2>Experience</h2>
+  <div class="tl" style="margin-top:20px">
+   <div><span class="when">Jun 2024 to now</span><div><h3>IT Support Technician</h3><p class="sub" style="margin:2px 0">LMU ITS Classroom Support · work-study</p><p>Diagnose and fix AV, OS and hardware failures across 20+ smart classrooms, usually in under 5 minutes, while lectures run.</p></div></div>
+   <div><span class="when">Jun 2023 to now</span><div><h3>Intern</h3><p class="sub" style="margin:2px 0">Salamati Law Firm</p><p>Introduced Claude into the firm's workflow in 2023 and have supported it since: drafting, summarizing case files and medical records, research and intake notes. Trained staff to use it.</p></div></div>
+   <div><span class="when">2024 to now</span><div><h3>Vice President, Additive Manufacturing Club</h3><p class="sub" style="margin:2px 0">Also ROBO Robotics Club, IEEE</p></div></div>
+  </div></div>
+ <div><h2>Education and skills</h2>
+  <div class="tl" style="margin-top:20px">
+   <div><span class="when">Expected May 2027</span><div><h3>B.S. Computer Engineering, minor in Computer Science</h3><p class="sub" style="margin:2px 0">Loyola Marymount University, Los Angeles</p><p>Computer Architecture, Digital Systems, Microprocessors, Embedded Systems (Zynq SoC, AXI, HLS), Graduate Machine Learning, Data Structures & Algorithms</p></div></div>
+   <div><span class="when">Hardware</span><div class="chips" style="margin:0"><span>SystemVerilog</span><span>Verilog</span><span>RTL design</span><span>Self-checking testbenches</span><span>cocotb</span><span>Timing closure</span><span>AXI4-Lite</span><span>Vivado</span><span>Verilator</span><span>Icarus</span><span>Yosys</span></div></div>
+   <div><span class="when">ML systems</span><div class="chips" style="margin:0"><span>PyTorch</span><span>Quantization-aware training</span><span>vLLM</span><span>FP8 / AWQ</span><span>Hugging Face</span><span>LeRobot</span><span>Isaac Sim</span></div></div>
+   <div><span class="when">Languages</span><div class="chips" style="margin:0"><span>C</span><span>C++</span><span>Python</span><span>MATLAB</span><span>Bash</span><span>MIPS assembly</span></div></div>
+  </div></div>
+</div></section>
 
-<footer>
-  <div class="mono">© 2026 Alex Salamati · Los Angeles, CA</div>
-  <div style="margin-top:6px">Built by hand, debugged on a bench · Updated Sep 2026.</div>
-</footer>
+<footer class="band"><div class="wrap">
+ <h2>Let's talk about hardware for ML.</h2>
+ <p style="opacity:.8">Open to 2027 new-grad roles in ASIC/RTL design, design verification, FPGA and ML hardware. California or remote preferred.</p>
+ <div class="row">
+  <a class="btn" href="mailto:Alexsal621836@gmail.com">Alexsal621836@gmail.com</a>
+  <a class="btn" href="https://www.linkedin.com/in/alexsalamati/">LinkedIn</a>
+  <a class="btn" href="https://github.com/Titaniumthunder">GitHub</a>
+  <a class="btn" href="Alex_Salamati_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+ </div>
+ <p style="opacity:.6;font-size:14px;margin-top:28px">© 2026 Alex Salamati · Los Angeles</p>
+</div></footer>
 
 <script>
-  const hdr=document.getElementById('hdr');
-  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20));
-  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%6,5)*60)+'ms';io.observe(el)});
+{
+const NS='http://www.w3.org/2000/svg',N=8,K=8,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+// ---- hero signal chain ----
+const fl=document.getElementById('flow'),ST=[['Vibration sensor','ADXL1005 on the motor · Hall sensor for RPM'],['16-bit ADC capture','AD7988-1 · 96 kSPS'],['ARM: features','13 inputs to the model'],['Systolic MAC array','INT4 13-32-16-4 network'],['Health status','per measurement']];
+const BH=70,GAP=27,top=i=>8+i*(BH+GAP),txt=(x,y,s,o)=>{const t=el('text',Object.assign({x,y,'font-family':'IBM Plex Sans','font-size':14,fill:'currentColor'},o),fl);t.textContent=s;return t};
+ST.forEach(([h,sub],i)=>{el('rect',{x:4,y:top(i),width:512,height:BH,rx:10,fill:'var(--bg)',stroke:'var(--line)'},fl);txt(20,top(i)+30,h,{'font-weight':600,'font-size':15});txt(20,top(i)+52,sub,{fill:'var(--mute)','font-size':12.5});
+ if(i<4)el('path',{d:`M60 ${top(i)+BH+2}v${GAP-6}`,stroke:i<3?'var(--a)':'var(--p)','stroke-width':2.5,'marker-end':'url(#ar)'},fl)});
+const wave=el('polyline',{fill:'none',stroke:'var(--a)','stroke-width':1.8},fl);
+const stems=Array.from({length:18},(_,k)=>el('line',{x1:300+k*11,x2:300+k*11,stroke:'var(--a)','stroke-width':2,'stroke-linecap':'round'},fl));
+const feats=Array.from({length:13},(_,k)=>el('rect',{x:300+k*15,width:10,rx:2,fill:'var(--a)'},fl));
+const pes=[];for(let r=0;r<3;r++)for(let c=0;c<12;c++)pes.push([r,c,el('rect',{x:300+c*16.5,y:top(3)+10+r*17,width:14,height:14,rx:3,fill:'var(--pe)',stroke:'var(--line)'},fl)]);
+el('rect',{x:372,y:top(4)+20,width:128,height:32,rx:16,fill:'color-mix(in srgb,var(--ok) 18%,var(--bg))',stroke:'var(--ok)'},fl);
+const st=txt(436,top(4)+41,'Healthy',{'text-anchor':'middle',fill:'var(--ok)','font-weight':600});
+const tok=el('circle',{r:6,cx:60,fill:'var(--p)'},fl);
+function flow(ts){const s=ts/1000;let d='';for(let k=0;k<=100;k++){const x=300+k*2,ph=s*6+k*.22;d+=`${x},${top(0)+35+14*Math.sin(ph)*Math.sin(ph*.13+1)+5*Math.sin(ph*3.7)} `}wave.setAttribute('points',d);
+ stems.forEach((l,k)=>{const v=Math.sin(s*4+k*.7)*Math.sin(s*.9+k*.2);l.setAttribute('y1',top(1)+35);l.setAttribute('y2',top(1)+35-22*v)});
+ feats.forEach((r,k)=>{const h=8+40*(.5+.5*Math.sin(k*1.7+Math.floor(s*2)*.9));r.setAttribute('y',top(2)+60-h);r.setAttribute('height',h)});
+ const w=(s*8)%18;pes.forEach(([r,c,e])=>e.setAttribute('fill',Math.abs(r+c-w)<1.5?'color-mix(in srgb,var(--a) 55%,var(--pe))':'var(--pe)'));
+ const q=(s%3)/3,seg=Math.min(3.999,q*4),i=Math.floor(seg);tok.setAttribute('cy',top(i)+BH+2+(seg-i)*(GAP-6));
+ if(!still)requestAnimationFrame(flow)}
+requestAnimationFrame(flow);
+
+// ---- 8x8 systolic array (ZedBoard section) ----
+// weight-stationary: input vector m enters row i at cycle m+i, PE(i,j) works on it at cycle m+i+j,
+// its partial sum for output column j leaves the bottom after cycle m+N-1+j.
+const sa=document.getElementById('sa'),X0=70,Y0=40,C=48,G=4,T_END=K+2*N;
+const lbl=(x,y,s,o={})=>{const t=el('text',Object.assign({x,y,'font-family':'IBM Plex Sans','font-size':12,fill:'var(--mute)','text-anchor':'middle'},o),sa);t.textContent=s};
+lbl(X0+N*C/2,22,'weights stay in place: W[i][j] loaded once');
+lbl(26,Y0+N*C/2,'x in',{transform:`rotate(-90 26 ${Y0+N*C/2})`});
+lbl(X0+N*C/2,Y0+N*C+52,'y out = x · W, one column per cycle');
+const cells=[],aDots=[],pDots=[],outs=[];
+for(let i=0;i<N;i++){cells[i]=[];for(let j=0;j<N;j++){
+ const r=el('rect',{x:X0+j*C+G/2,y:Y0+i*C+G/2,width:C-G,height:C-G,rx:6,fill:'var(--pe)',stroke:'var(--line)'},sa);
+ cells[i][j]=r;}}
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){aDots.push(el('circle',{r:5,fill:'var(--a)',opacity:0},sa));pDots.push(el('circle',{r:5,fill:'var(--p)',opacity:0},sa));}
+for(let j=0;j<N;j++)outs[j]=el('rect',{x:X0+j*C+G/2,y:Y0+N*C+12,width:C-G,height:16,rx:4,fill:'var(--pe)',stroke:'var(--line)'},sa);
+const ro=document.getElementById('ro');let t=0,f=0,run=!still,macs=0;
+function draw(){
+ const ph=f; // 0..1 within a cycle, for motion
+ let k=0,active=0;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++,k++){
+  const m=t-i-j,on=m>=0&&m<K;active+=on;
+  cells[i][j].setAttribute('fill',on?'color-mix(in srgb,var(--a) '+(25+m*8)+'%,var(--pe))':'var(--pe)');
+  const a=aDots[k],p=pDots[k];
+  if(on){const cx=X0+j*C+C/2,cy=Y0+i*C+C/2;
+   a.setAttribute('cx',cx-C/2+ph*C*.5);a.setAttribute('cy',cy-9);a.setAttribute('opacity',1);
+   p.setAttribute('cx',cx+9);p.setAttribute('cy',cy-C/2+ph*C*.5+4);p.setAttribute('opacity',i?1:.35);
+  }else{a.setAttribute('opacity',0);p.setAttribute('opacity',0)}}
+ for(let j=0;j<N;j++){const done=Math.min(K,Math.max(0,t-(N-1)-j));outs[j].setAttribute('fill',done?'color-mix(in srgb,var(--p) '+(20+done*10)+'%,var(--pe))':'var(--pe)')}
+ return active}
+function tick(){macs+=draw();t=(t+1)%(T_END+3);if(!t)macs=0;ro.textContent=`cycle ${String(t).padStart(2,'0')} · ${macs} MACs done`}
+let last=0;
+function loop(ts){if(run){if(!last)last=ts;f=Math.min(1,(ts-last)/550);draw();if(ts-last>550){last=ts;f=0;tick()}}requestAnimationFrame(loop)}
+const pb=document.getElementById('play');
+const setRun=v=>{run=v;last=0;pb.textContent=v?'Pause':'Play';pb.setAttribute('aria-pressed',v)};
+pb.onclick=()=>setRun(!run);
+document.getElementById('step').onclick=()=>{setRun(false);f=0;tick();draw()};
+document.getElementById('reset').onclick=()=>{t=0;macs=0;f=0;draw();ro.textContent='cycle 00 · 0 MACs done'};
+setRun(run);draw();requestAnimationFrame(loop);
+
+// ---- mini array in block diagram ----
+const mini=document.getElementById('mini');
+for(let i=0;i<8;i++)for(let j=0;j<8;j++)el('rect',{x:220+j*20.5,y:28+i*20.5,width:17,height:17,rx:3,fill:(i+j)%3?'var(--pe)':'color-mix(in srgb,var(--a) 35%,var(--pe))',stroke:'var(--line)'},mini);
+
+// ---- ZCU104 demo terminal ----
+const term=document.getElementById('term'),TL=['$ ./demo --serial','adc   96 kSPS, 16-bit','rpm   Hall sensor','feat  13 on ARM','      79 ms','infer INT4 on PE','      89.9 us','status HEALTHY',''];let tn=0;const shown=[];
+const termStep=()=>{shown.push(TL[tn%TL.length]);tn++;while(shown.length>14)shown.shift();term.innerHTML='';shown.forEach((l,k)=>{const t=el('text',{x:826,y:102+k*14.5,fill:l.startsWith('status')?'#3fd19a':l.startsWith('$')?'#8fa3c0':'#cfe3ff'},term);t.textContent=l})};
+if(still){for(let k=0;k<TL.length;k++)termStep();document.getElementById('demo').pauseAnimations()}else setInterval(termStep,700);
+termStep();
+
+// ---- Tiny Tapeout PE, same arithmetic as tiny_tpu_pe.v ----
+const pe={acc:0,result:0,ovf:0},w16=v=>((v+32768)&65535)-32768;
+const peCmd=(c,a,w)=>{if(c==1){pe.acc=0;pe.ovf=0}else if(c==2){const s=pe.acc+a*w;if(s>32767||s<-32768)pe.ovf=1;pe.acc=w16(s)}else if(c==3)pe.result=pe.acc};
+peCmd(2,7,7);console.assert(pe.acc==49);pe.acc=32767;peCmd(2,1,1);console.assert(pe.acc==-32768&&pe.ovf==1);peCmd(1);console.assert(pe.acc==0&&pe.ovf==0); // self-check
+const ia=document.getElementById('a'),iw=document.getElementById('w'),regs=document.getElementById('regs'),plog=document.getElementById('plog');
+const hex=v=>'0x'+(v&65535).toString(16).toUpperCase().padStart(4,'0');
+const show=()=>{document.getElementById('av').textContent=ia.value;document.getElementById('wv').textContent=iw.value;
+ regs.innerHTML=`<div><span class="n">${pe.acc}</span><small>acc (${hex(pe.acc)})</small></div><div><span class="n">${pe.result}</span><small>result, uo_out ${hex(pe.result)}</small></div><div><span class="n" style="color:${pe.ovf?'var(--p)':'inherit'}">${pe.ovf}</span><small>ovf</small></div>`};
+const N4=['NOP','CLEAR','MAC','READ'],peRun=(c,n=1)=>{const a=+ia.value,w=+iw.value;for(let k=0;k<n;k++)peCmd(c,a,w);plog.textContent+=`${N4[c]}${c==2?` a=${a} w=${w}${n>1?' ×'+n:''}`:''}  → acc=${pe.acc} result=${pe.result} ovf=${pe.ovf}\n`;plog.scrollTop=plog.scrollHeight;show()};
+document.querySelectorAll('#try [data-c]').forEach(b=>b.onclick=()=>peRun(+b.dataset.c));
+document.getElementById('mac50').onclick=()=>peRun(2,50);ia.oninput=iw.oninput=show;show();
+
+// ---- zoomable layout viewer ----
+const lvb=document.querySelector('.lvbox'),lvi=document.querySelector('.lvin');let zs=1,zx=0,zy=0;
+const zset=(s,cx,cy)=>{const W=lvb.clientWidth,H=lvb.clientHeight;s=Math.min(16,Math.max(1,s));if(cx==null){cx=W/2;cy=H/2}
+ zx=cx-(cx-zx)*s/zs;zy=cy-(cy-zy)*s/zs;zs=s;zx=Math.min(0,Math.max(W-W*zs,zx));zy=Math.min(0,Math.max(H-H*zs,zy));lvi.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`};
+lvb.addEventListener('wheel',e=>{e.preventDefault();const r=lvb.getBoundingClientRect();zset(zs*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptr=new Map();let pd=0;
+lvb.addEventListener('pointerdown',e=>{lvb.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY])});
+lvb.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const [px,py]=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size==1){zx+=e.clientX-px;zy+=e.clientY-py;zset(zs)}else if(ptr.size==2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=lvb.getBoundingClientRect();if(pd)zset(zs*d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pd=d}});
+const pend=e=>{ptr.delete(e.pointerId);pd=0};lvb.addEventListener('pointerup',pend);lvb.addEventListener('pointercancel',pend);
+document.querySelectorAll('#lv [data-z]').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;z?zset(zs*(z>0?1.6:1/1.6)):(zs=1,zx=0,zy=0,zset(1))});
+document.querySelectorAll('#lv input[data-l]').forEach(c=>c.onchange=()=>{document.querySelector(`.lvin img[data-l="${c.dataset.l}"]`).style.display=c.checked?'':'none'});
+addEventListener('resize',()=>zset(zs));
+
+// ---- network diagram ----
+const net=document.getElementById('net'),L=[13,32,16,4],xs=[60,200,340,470],pts=L.map((n,l)=>Array.from({length:n},(_,k)=>[xs[l],20+(k+.5)*(220/n)]));
+for(let l=0;l<3;l++)for(const a of pts[l])for(const b of pts[l+1])el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--line)','stroke-width':.6},net);
+const NP=28,pulses=[0,1,2].map(l=>Array.from({length:NP},()=>({c:el('circle',{r:3.4,fill:l<2?'var(--a)':'var(--p)',opacity:0},net)})));
+const nodes=pts.map((ps,l)=>ps.map(p=>el('circle',{cx:p[0],cy:p[1],r:l==1?3.2:4.5,fill:l==0?'var(--a)':l==3?'var(--p)':'var(--ink)'},net)));
+const pick=()=>pulses.forEach((ps,l)=>ps.forEach(q=>{q.a=pts[l][Math.random()*pts[l].length|0];q.b=pts[l+1][Math.random()*pts[l+1].length|0]}));
+let prevU=1;
+function netAnim(ts){const u=(ts/2800)%1;if(u<prevU)pick();prevU=u;const t4=u*4; // 0..3 = data crossing the 3 layer gaps, 3..4 = hold on the output
+ pulses.forEach((ps,l)=>{const q=t4-l,on=q>=0&&q<=1;ps.forEach(p=>{if(!on){p.c.setAttribute('opacity',0);return}const e=q*q*(3-2*q);p.c.setAttribute('cx',p.a[0]+(p.b[0]-p.a[0])*e);p.c.setAttribute('cy',p.a[1]+(p.b[1]-p.a[1])*e);p.c.setAttribute('opacity',Math.sin(q*Math.PI)*.95)})});
+ nodes.forEach((ns,l)=>{const g=Math.max(0,1-Math.abs(t4-l)/.35),base=l==1?3.2:4.5;ns.forEach(n=>n.setAttribute('r',base*(1+.6*g)))});
+ requestAnimationFrame(netAnim)}
+if(!still){pick();requestAnimationFrame(netAnim)}
+L.forEach((n,l)=>{const t=el('text',{x:xs[l],y:256,'text-anchor':'middle','font-family':'IBM Plex Mono','font-size':13,fill:'currentColor'},net);t.textContent=n});
+[['vibration + RPM',8,'start'],['health status',512,'end']].forEach(([s,x,a])=>{const t=el('text',{x,y:12,'text-anchor':a,'font-family':'IBM Plex Sans','font-size':12,fill:'var(--mute)'},net);t.textContent=s});
+
+// ---- inference speedups, log scale 1x..40x ----
+const S=[['CUDA graphs, inter-token latency',1.61,1.95,''],['FP8 quantization (3B)',1.47,1.63,''],['Prefix caching, time to first token',3.84,8.05,'p'],['Continuous batching, median TTFT (my engine)',37,37,'p']];
+const lg=v=>Math.log(v)/Math.log(40)*100;
+document.getElementById('speed').innerHTML=S.map(([n,a,b,c])=>`<div class="bar"><div class="lab"><span>${n}</span><span class="n">${a==b?a+'×':a+'–'+b+'×'}</span></div><div class="track"><i class="${c}" style="left:0;width:${lg(b)}%;opacity:.25"></i><i class="${c}" style="left:${lg(a)}%;width:${Math.max(1.5,lg(b)-lg(a))}%"></i></div></div>`).join('');
+
+// ---- cubesat pipeline ----
+const pipe=document.getElementById('pipe'),B=[['Raspberry Pi','payload'],['dsPIC33','onboard computer'],['EnduroSat','UHF transceiver'],['USRP N2920','GNU Radio ground']],E=['I²C','UART','AX.25 · 435 MHz'];
+B.forEach(([a,b],k)=>{const x=10+k*230;el('rect',{x,y:30,width:170,height:64,rx:8,fill:'var(--pe)',stroke:'var(--line)'},pipe);
+ el('text',{x:x+85,y:58,'font-weight':600},pipe).textContent=a;el('text',{x:x+85,y:78,fill:'var(--mute)','font-size':13},pipe).textContent=b;
+ if(k<3){el('path',{d:`M${x+172} 62h54`,stroke:k==0?'var(--p)':'var(--a)','stroke-width':2.5,'marker-end':'url(#ar)'},pipe);el('text',{x:x+200,y:22,'font-size':12.5,fill:k==0?'var(--p)':'var(--a)','font-weight':600},pipe).textContent=E[k]}});
+
+// ---- projects ----
+const P=[
+['SO-ARM101 robot arm','Robotics · Python','Assembled and calibrated a 6-DOF arm; LeRobot leader-follower teleoperation, ACT imitation learning, NVIDIA Isaac Sim.',['LeRobot','ACT','Isaac Sim']],
+['PPO agent for CarRacing-v3','Reinforcement learning · PyTorch','Agent drives the CarRacing-v3 track from raw pixels, scoring about 904 out of 1000.',['PPO','PyTorch','Gymnasium']],
+['Ball-balancing robot','Controls · OpenCV · Arduino','Camera tracks the ball at 30+ FPS; a PID loop on an Arduino tilts a 3-DOF servo platform to keep it centered.',['OpenCV','PID','Arduino']],
+['Single-cycle MIPS processor','Computer architecture · SystemVerilog','32-bit datapath, ALU, control unit and register file from scratch, synthesized on a Xilinx FPGA; directed testbenches across R, I and J-type instructions.',['SystemVerilog','Vivado','Testbenches']],
+['Two-stage CMOS op-amp','Analog IC · Multisim','Transistor-level design with Miller compensation; over 60 dB open-loop gain and over 45° phase margin in simulation.',['Analog','Bode plots']],
+['Hand gesture tracker','Computer vision · Python','Real-time hand landmarks (21 points) classify raised fingers at 30+ FPS with a live overlay.',['MediaPipe','OpenCV']]];
+document.getElementById('proj').innerHTML=P.map(([t,m,d,c])=>`<article class="card"><h3>${t}</h3><div class="meta">${m}</div><p style="margin:0">${d}</p><div class="chips" style="margin-top:auto;padding-top:12px">${c.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+}
 </script>
 </body>
 </html>
